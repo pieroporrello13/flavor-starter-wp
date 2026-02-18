@@ -1,0 +1,752 @@
+/* ============================================================
+   Starter Shopify Importer – Admin Styles
+   ============================================================ */
+
+/* Layout */
+.ssi-wrap {
+    max-width: 960px;
+    margin: 20px auto 40px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+}
+
+.ssi-page-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 24px;
+    font-weight: 600;
+    color: #1d2327;
+    margin-bottom: 24px;
+}
+
+.ssi-page-title .dashicons {
+    font-size: 28px;
+    width: 28px;
+    height: 28px;
+    color: #7c3aed;
+}
+
+/* ---- Steps Indicator ---- */
+.ssi-steps {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    margin-bottom: 32px;
+    padding: 0 40px;
+}
+
+.ssi-step {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    opacity: 0.4;
+    transition: opacity 0.3s ease;
+}
+
+.ssi-step.active,
+.ssi-step.completed {
+    opacity: 1;
+}
+
+.ssi-step-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #e2e8f0;
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.ssi-step.active .ssi-step-number {
+    background: #7c3aed;
+    color: #fff;
+}
+
+.ssi-step.completed .ssi-step-number {
+    background: #10b981;
+    color: #fff;
+}
+
+.ssi-step-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #64748b;
+    white-space: nowrap;
+}
+
+.ssi-step.active .ssi-step-label {
+    color: #1d2327;
+}
+
+.ssi-step-line {
+    flex: 1;
+    height: 2px;
+    background: #e2e8f0;
+    margin: 0 12px;
+    min-width: 40px;
+}
+
+/* ---- Panels ---- */
+.ssi-panel {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 24px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.ssi-panel-header {
+    padding: 24px 28px 0;
+}
+
+.ssi-panel-header h2 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1d2327;
+    margin: 0 0 4px;
+}
+
+.ssi-subtitle {
+    color: #64748b;
+    font-size: 14px;
+    margin: 0;
+}
+
+.ssi-panel-body {
+    padding: 20px 28px 28px;
+}
+
+/* ---- Step content visibility ---- */
+.ssi-step-content {
+    display: none;
+}
+
+.ssi-step-content.active {
+    display: block;
+}
+
+/* ---- Inputs ---- */
+.ssi-input-group {
+    margin-bottom: 16px;
+}
+
+.ssi-input-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 6px;
+}
+
+.ssi-input-row {
+    display: flex;
+    gap: 10px;
+}
+
+.ssi-input {
+    padding: 10px 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #1d2327;
+    background: #fff;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    outline: none;
+    width: 100%;
+}
+
+.ssi-input:focus {
+    border-color: #7c3aed;
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+}
+
+.ssi-input-row .ssi-input {
+    flex: 1;
+}
+
+.ssi-hint {
+    font-size: 12px;
+    color: #9ca3af;
+    margin-top: 6px;
+}
+
+/* ---- Buttons ---- */
+.ssi-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px !important;
+    background: #7c3aed !important;
+    border-color: #7c3aed !important;
+    color: #fff !important;
+    border-radius: 8px !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    cursor: pointer;
+    transition: background 0.2s ease;
+    white-space: nowrap;
+    height: auto !important;
+    line-height: 1.4 !important;
+}
+
+.ssi-btn-primary:hover,
+.ssi-btn-primary:focus {
+    background: #6d28d9 !important;
+    border-color: #6d28d9 !important;
+    color: #fff !important;
+}
+
+.ssi-btn-primary:disabled {
+    background: #c4b5fd !important;
+    border-color: #c4b5fd !important;
+    cursor: not-allowed;
+}
+
+.ssi-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px !important;
+    background: #f8fafc !important;
+    border: 1px solid #d1d5db !important;
+    color: #374151 !important;
+    border-radius: 8px !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    height: auto !important;
+    line-height: 1.4 !important;
+}
+
+.ssi-btn-secondary:hover {
+    background: #f1f5f9 !important;
+    border-color: #9ca3af !important;
+}
+
+.ssi-btn-danger {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px !important;
+    background: #fee2e2 !important;
+    border: 1px solid #fca5a5 !important;
+    color: #dc2626 !important;
+    border-radius: 8px !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    cursor: pointer;
+    height: auto !important;
+    line-height: 1.4 !important;
+}
+
+.ssi-btn-danger:hover {
+    background: #fecaca !important;
+}
+
+/* ---- Spinner ---- */
+.ssi-spinner {
+    display: none;
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: ssi-spin 0.6s linear infinite;
+}
+
+.ssi-btn-secondary .ssi-spinner {
+    border-color: rgba(55, 65, 81, 0.2);
+    border-top-color: #374151;
+}
+
+.loading .ssi-spinner {
+    display: inline-block;
+}
+
+.loading .ssi-btn-text {
+    opacity: 0.7;
+}
+
+@keyframes ssi-spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ---- Notices ---- */
+.ssi-notice {
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    margin-top: 16px;
+}
+
+.ssi-notice-error {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #dc2626;
+}
+
+.ssi-notice-info {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    color: #2563eb;
+}
+
+.ssi-notice-success {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    color: #16a34a;
+}
+
+/* ---- Toolbar ---- */
+.ssi-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.ssi-toolbar-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.ssi-toolbar-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.ssi-checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    color: #374151;
+}
+
+.ssi-checkbox-label input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: #7c3aed;
+}
+
+.ssi-search-input {
+    width: 240px !important;
+}
+
+.ssi-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    background: #ede9fe;
+    color: #7c3aed;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* ---- Product Grid ---- */
+.ssi-product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.ssi-product-card {
+    position: relative;
+    background: #fff;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.ssi-product-card:hover {
+    border-color: #c4b5fd;
+    box-shadow: 0 4px 12px rgba(124, 58, 237, 0.08);
+}
+
+.ssi-product-card.selected {
+    border-color: #7c3aed;
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
+}
+
+.ssi-product-card .ssi-card-check {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 2;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.9);
+    border: 2px solid #d1d5db;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.ssi-product-card.selected .ssi-card-check {
+    background: #7c3aed;
+    border-color: #7c3aed;
+}
+
+.ssi-product-card.selected .ssi-card-check::after {
+    content: "";
+    display: block;
+    width: 6px;
+    height: 10px;
+    border: solid #fff;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg) translate(-1px, -1px);
+}
+
+.ssi-card-image {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    background: #f8fafc;
+    display: block;
+}
+
+.ssi-card-image-placeholder {
+    width: 100%;
+    aspect-ratio: 1;
+    background: #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #94a3b8;
+    font-size: 32px;
+}
+
+.ssi-card-body {
+    padding: 12px;
+}
+
+.ssi-card-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1d2327;
+    margin: 0 0 4px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    line-height: 1.4;
+}
+
+.ssi-card-meta {
+    font-size: 12px;
+    color: #64748b;
+    margin: 0;
+}
+
+.ssi-card-price {
+    font-size: 14px;
+    font-weight: 700;
+    color: #7c3aed;
+    margin-top: 6px;
+}
+
+.ssi-card-variants {
+    font-size: 11px;
+    color: #94a3b8;
+    margin-top: 4px;
+}
+
+/* ---- Load More ---- */
+.ssi-load-more {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+/* ---- Actions Bar ---- */
+.ssi-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 20px;
+    border-top: 1px solid #f1f5f9;
+}
+
+/* ---- Progress Bar ---- */
+.ssi-progress-wrap {
+    margin-bottom: 24px;
+}
+
+.ssi-progress-bar {
+    width: 100%;
+    height: 12px;
+    background: #f1f5f9;
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+
+.ssi-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #7c3aed, #a78bfa);
+    border-radius: 6px;
+    transition: width 0.4s ease;
+}
+
+.ssi-progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #64748b;
+}
+
+#ssi-progress-text {
+    font-weight: 600;
+    color: #7c3aed;
+}
+
+/* ---- Import Current ---- */
+.ssi-import-current {
+    padding: 12px 16px;
+    background: #faf5ff;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #6d28d9;
+    margin-bottom: 16px;
+    min-height: 20px;
+}
+
+/* ---- Import Log ---- */
+.ssi-import-log {
+    max-height: 240px;
+    overflow-y: auto;
+    font-size: 13px;
+    line-height: 1.8;
+    color: #64748b;
+    background: #f8fafc;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+}
+
+.ssi-log-entry {
+    padding: 3px 0;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.ssi-log-entry:last-child {
+    border-bottom: none;
+}
+
+.ssi-log-success {
+    color: #16a34a;
+}
+
+.ssi-log-error {
+    color: #dc2626;
+}
+
+/* ---- Summary ---- */
+.ssi-summary {
+    margin-bottom: 28px;
+}
+
+.ssi-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.ssi-summary-card {
+    text-align: center;
+    padding: 24px 16px;
+    border-radius: 10px;
+}
+
+.ssi-card-success {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+}
+
+.ssi-card-error {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+}
+
+.ssi-card-info {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+}
+
+.ssi-summary-number {
+    display: block;
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 6px;
+}
+
+.ssi-card-success .ssi-summary-number { color: #16a34a; }
+.ssi-card-error .ssi-summary-number { color: #dc2626; }
+.ssi-card-info .ssi-summary-number { color: #2563eb; }
+
+.ssi-summary-label {
+    font-size: 13px;
+    color: #64748b;
+    font-weight: 500;
+}
+
+/* ---- Results Section ---- */
+.ssi-results-section {
+    margin-bottom: 24px;
+}
+
+.ssi-results-section h3 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: #1d2327;
+}
+
+.ssi-results-list {
+    background: #f8fafc;
+    border-radius: 8px;
+    padding: 8px 0;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.ssi-result-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 16px;
+    font-size: 13px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.ssi-result-item:last-child {
+    border-bottom: none;
+}
+
+.ssi-result-item a {
+    color: #7c3aed;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.ssi-result-item a:hover {
+    text-decoration: underline;
+}
+
+.ssi-result-error {
+    color: #dc2626;
+    font-size: 12px;
+}
+
+/* ---- History Table ---- */
+.ssi-history-panel {
+    margin-top: 40px;
+    opacity: 0.8;
+}
+
+.ssi-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.ssi-table th {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 2px solid #e2e8f0;
+    color: #64748b;
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.ssi-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #f1f5f9;
+    color: #374151;
+}
+
+.ssi-table code {
+    font-size: 12px;
+    background: #f1f5f9;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+/* ---- No products message ---- */
+.ssi-no-products {
+    text-align: center;
+    padding: 60px 20px;
+    color: #94a3b8;
+}
+
+.ssi-no-products .dashicons {
+    font-size: 48px;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 12px;
+    opacity: 0.5;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 782px) {
+    .ssi-wrap {
+        margin: 10px;
+    }
+
+    .ssi-steps {
+        padding: 0;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .ssi-step-line {
+        display: none;
+    }
+
+    .ssi-input-row {
+        flex-direction: column;
+    }
+
+    .ssi-product-grid {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    }
+
+    .ssi-summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ssi-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .ssi-search-input {
+        width: 100% !important;
+    }
+
+    .ssi-actions {
+        flex-direction: column;
+    }
+}

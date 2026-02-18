@@ -1,0 +1,486 @@
+/* Landing Page Cloner - Admin Styles */
+
+.slc-wrap {
+    max-width: 960px;
+    margin: 20px auto 0;
+}
+
+.slc-subtitle {
+    color: #646970;
+    font-size: 14px;
+    margin-bottom: 24px;
+}
+
+/* Steps Navigation */
+.slc-steps {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    margin-bottom: 32px;
+    padding: 20px;
+    background: #fff;
+    border: 1px solid #dcdcde;
+    border-radius: 8px;
+}
+
+.slc-step {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: default;
+    opacity: 0.5;
+    transition: opacity 0.2s, background 0.2s;
+}
+
+.slc-step.active {
+    opacity: 1;
+    background: #f0f6fc;
+}
+
+.slc-step.completed {
+    opacity: 1;
+}
+
+.slc-step-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #dcdcde;
+    color: #50575e;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.slc-step.active .slc-step-number {
+    background: #2271b1;
+    color: #fff;
+}
+
+.slc-step.completed .slc-step-number {
+    background: #00a32a;
+    color: #fff;
+}
+
+.slc-step-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #50575e;
+}
+
+.slc-step.active .slc-step-label {
+    color: #1d2327;
+}
+
+.slc-step-divider {
+    width: 40px;
+    height: 2px;
+    background: #dcdcde;
+    flex-shrink: 0;
+}
+
+/* Panels */
+.slc-panel {
+    background: #fff;
+    border: 1px solid #dcdcde;
+    border-radius: 8px;
+    padding: 24px;
+    margin-bottom: 20px;
+}
+
+.slc-panel h2 {
+    margin-top: 0;
+    padding: 0;
+    font-size: 18px;
+}
+
+/* URL Input */
+.slc-url-input-wrap {
+    display: flex;
+    gap: 12px;
+    align-items: stretch;
+}
+
+.slc-url-input {
+    flex: 1;
+    padding: 8px 14px;
+    font-size: 16px;
+    border: 2px solid #dcdcde;
+    border-radius: 6px;
+    transition: border-color 0.2s;
+}
+
+.slc-url-input:focus {
+    border-color: #2271b1;
+    outline: none;
+    box-shadow: 0 0 0 1px #2271b1;
+}
+
+#slc-scan-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+#slc-scan-btn .dashicons {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+    line-height: 18px;
+}
+
+/* Progress */
+.slc-progress {
+    margin-top: 20px;
+}
+
+.slc-progress-bar {
+    width: 100%;
+    height: 6px;
+    background: #f0f0f1;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.slc-progress-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #2271b1, #135e96);
+    border-radius: 3px;
+    transition: width 0.3s ease;
+    animation: slc-progress-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes slc-progress-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+.slc-progress.indeterminate .slc-progress-fill {
+    width: 30%;
+    animation: slc-indeterminate 1.5s ease-in-out infinite;
+}
+
+@keyframes slc-indeterminate {
+    0% { margin-left: 0; width: 30%; }
+    50% { margin-left: 35%; width: 30%; }
+    100% { margin-left: 70%; width: 30%; }
+}
+
+.slc-progress-text {
+    margin-top: 8px;
+    color: #646970;
+    font-size: 13px;
+}
+
+/* Error */
+.slc-error {
+    margin-top: 16px;
+    padding: 12px 16px;
+    background: #fcf0f1;
+    border: 1px solid #d63638;
+    border-radius: 4px;
+    color: #d63638;
+}
+
+/* Sections List */
+.slc-step2-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.slc-step2-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.slc-hint {
+    color: #646970;
+    font-size: 13px;
+    margin-bottom: 16px;
+}
+
+.slc-sections-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.slc-section-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    background: #f9f9f9;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    cursor: grab;
+    transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+
+.slc-section-item:hover {
+    background: #f0f6fc;
+    border-color: #2271b1;
+}
+
+.slc-section-item.ui-sortable-helper {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    cursor: grabbing;
+}
+
+.slc-section-item.slc-disabled {
+    opacity: 0.5;
+}
+
+.slc-section-drag {
+    color: #a7aaad;
+    cursor: grab;
+}
+
+.slc-section-drag .dashicons {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+}
+
+.slc-section-check input[type="checkbox"] {
+    margin: 0;
+    width: 18px;
+    height: 18px;
+}
+
+.slc-section-icon .dashicons {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+    color: #2271b1;
+}
+
+.slc-section-info {
+    flex: 1;
+}
+
+.slc-section-label {
+    font-weight: 600;
+    font-size: 14px;
+    color: #1d2327;
+}
+
+.slc-section-detail {
+    font-size: 12px;
+    color: #646970;
+    margin-top: 2px;
+}
+
+.slc-section-badge {
+    padding: 2px 10px;
+    background: #e7e8ea;
+    border-radius: 10px;
+    font-size: 11px;
+    color: #50575e;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+/* Meta Info */
+.slc-meta-info {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid #e0e0e0;
+}
+
+.slc-meta-info h3 {
+    font-size: 14px;
+    margin: 0 0 12px 0;
+}
+
+.slc-meta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.slc-meta-item {
+    font-size: 13px;
+}
+
+.slc-meta-item strong {
+    display: block;
+    margin-bottom: 4px;
+}
+
+.slc-color-swatch {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border-radius: 3px;
+    border: 1px solid #dcdcde;
+    vertical-align: middle;
+    margin-right: 4px;
+}
+
+/* Navigation Buttons */
+.slc-nav-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid #f0f0f1;
+}
+
+/* Customize Step */
+.slc-customize-field {
+    margin-bottom: 20px;
+}
+
+.slc-customize-field label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+    font-size: 13px;
+}
+
+.slc-customize-field input[type="text"] {
+    width: 100%;
+    padding: 8px 12px;
+    font-size: 15px;
+}
+
+.slc-customize-sections {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.slc-customize-section {
+    padding: 16px;
+    background: #f9f9f9;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+}
+
+.slc-customize-section h3 {
+    margin: 0 0 12px 0;
+    font-size: 14px;
+    color: #2271b1;
+}
+
+.slc-edit-field {
+    margin-bottom: 10px;
+}
+
+.slc-edit-field label {
+    display: block;
+    font-size: 12px;
+    color: #646970;
+    margin-bottom: 4px;
+}
+
+.slc-edit-field input,
+.slc-edit-field textarea {
+    width: 100%;
+    padding: 6px 10px;
+    border: 1px solid #dcdcde;
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+.slc-edit-field textarea {
+    min-height: 60px;
+    resize: vertical;
+}
+
+/* Result */
+.slc-success-icon {
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.slc-success-icon .dashicons {
+    font-size: 64px;
+    width: 64px;
+    height: 64px;
+    color: #00a32a;
+}
+
+#slc-step-4 h2 {
+    text-align: center;
+}
+
+.slc-result-info {
+    text-align: center;
+    color: #646970;
+}
+
+.slc-result-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+}
+
+.slc-result-actions .button-hero {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.slc-result-actions .dashicons {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+    line-height: 18px;
+}
+
+/* History */
+.slc-history-panel {
+    margin-top: 32px;
+}
+
+.slc-empty {
+    color: #646970;
+    font-style: italic;
+}
+
+/* Delete button */
+.slc-delete-clone {
+    color: #d63638 !important;
+}
+
+.slc-delete-clone:hover {
+    color: #a00 !important;
+}
+
+/* Responsive */
+@media (max-width: 782px) {
+    .slc-steps {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .slc-step-divider {
+        display: none;
+    }
+
+    .slc-url-input-wrap {
+        flex-direction: column;
+    }
+
+    .slc-meta-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .slc-result-actions {
+        flex-direction: column;
+        align-items: center;
+    }
+}
