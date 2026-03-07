@@ -130,10 +130,9 @@ class Starter_Security_Setup {
      * Get client IP address.
      */
     private function get_client_ip() {
-        if ( ! empty( $_SERVER['HTTP_X_FORWARDED_FOR'] ) ) {
-            $ips = explode( ',', sanitize_text_field( wp_unslash( $_SERVER['HTTP_X_FORWARDED_FOR'] ) ) );
-            return trim( $ips[0] );
-        }
+        // Only trust REMOTE_ADDR as it cannot be spoofed by the client.
+        // X-Forwarded-For can be forged and should only be trusted behind a
+        // known reverse proxy. Use REMOTE_ADDR for security-critical logic.
         return isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '0.0.0.0';
     }
 
@@ -169,6 +168,8 @@ class Starter_Security_Setup {
             header( 'X-XSS-Protection: 1; mode=block' );
             header( 'Referrer-Policy: strict-origin-when-cross-origin' );
             header( 'Permissions-Policy: camera=(), microphone=(), geolocation=()' );
+            header( "Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self'; frame-ancestors 'self';" );
+            header( 'Strict-Transport-Security: max-age=31536000; includeSubDomains' );
         } );
     }
 

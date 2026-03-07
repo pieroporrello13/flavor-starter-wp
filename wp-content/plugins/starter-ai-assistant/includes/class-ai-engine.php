@@ -10,9 +10,61 @@ class Starter_AI_Engine {
     private $commands;
 
     public function __construct() {
-        $this->api_key  = get_option( 'starter_ai_api_key', '' );
+        $this->api_key  = self::decrypt_api_key( get_option( 'starter_ai_api_key', '' ) );
         $this->model    = get_option( 'starter_ai_model', 'gpt-4' );
         $this->commands = new Starter_AI_Commands();
+    }
+
+    /**
+     * Encrypt an API key before storing it.
+     *
+     * @param string $key The plaintext API key.
+     * @return string The encrypted key (base64-encoded).
+     */
+    public static function encrypt_api_key( $key ) {
+        if ( empty( $key ) ) {
+            return '';
+        }
+
+        $salt = defined( 'AUTH_SALT' ) ? AUTH_SALT : 'starter-fallback-salt';
+        $secret = defined( 'SECURE_AUTH_KEY' ) ? SECURE_AUTH_KEY : 'starter-fallback-key';
+
+        if ( function_exists( 'openssl_encrypt' ) ) {
+            $iv     = substr( hash( 'sha256', $salt ), 0, 16 );
+            $encrypted = openssl_encrypt( $key, 'AES-256-CBC', $secret, 0, $iv );
+            return $encrypted ? base64_encode( 'enc:' . $encrypted ) : $key;
+        }
+
+        return $key;
+    }
+
+    /**
+     * Decrypt a stored API key.
+     *
+     * @param string $stored The stored (possibly encrypted) key.
+     * @return string The plaintext API key.
+     */
+    public static function decrypt_api_key( $stored ) {
+        if ( empty( $stored ) ) {
+            return '';
+        }
+
+        $decoded = base64_decode( $stored, true );
+        if ( false === $decoded || 0 !== strpos( $decoded, 'enc:' ) ) {
+            return $stored; // Not encrypted (legacy), return as-is.
+        }
+
+        $encrypted = substr( $decoded, 4 );
+        $salt   = defined( 'AUTH_SALT' ) ? AUTH_SALT : 'starter-fallback-salt';
+        $secret = defined( 'SECURE_AUTH_KEY' ) ? SECURE_AUTH_KEY : 'starter-fallback-key';
+
+        if ( function_exists( 'openssl_decrypt' ) ) {
+            $iv = substr( hash( 'sha256', $salt ), 0, 16 );
+            $decrypted = openssl_decrypt( $encrypted, 'AES-256-CBC', $secret, 0, $iv );
+            return false !== $decrypted ? $decrypted : '';
+        }
+
+        return '';
     }
 
     public function process_message( $message, $conversation_id = '' ) {

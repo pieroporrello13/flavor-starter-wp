@@ -149,6 +149,18 @@ final class Starter_AI_Assistant {
             wp_send_json_error( __( 'Unauthorized.', 'starter-ai-assistant' ) );
         }
 
+        // Rate limit: max 10 AI requests per minute per user.
+        $user_id       = get_current_user_id();
+        $transient_key = 'starter_ai_rl_' . $user_id;
+        $requests      = get_transient( $transient_key );
+        if ( false === $requests ) {
+            set_transient( $transient_key, 1, 60 );
+        } elseif ( (int) $requests >= 10 ) {
+            wp_send_json_error( __( 'Rate limit exceeded. Please wait a moment before sending more messages.', 'starter-ai-assistant' ), 429 );
+        } else {
+            set_transient( $transient_key, (int) $requests + 1, 60 );
+        }
+
         $message = isset( $_POST['message'] ) ? sanitize_textarea_field( wp_unslash( $_POST['message'] ) ) : '';
         $conversation_id = isset( $_POST['conversation_id'] ) ? sanitize_text_field( wp_unslash( $_POST['conversation_id'] ) ) : '';
 
@@ -237,7 +249,7 @@ final class Starter_AI_Assistant {
         $api_key = isset( $_POST['api_key'] ) ? sanitize_text_field( wp_unslash( $_POST['api_key'] ) ) : '';
         $model = isset( $_POST['model'] ) ? sanitize_text_field( wp_unslash( $_POST['model'] ) ) : 'gpt-4';
 
-        update_option( 'starter_ai_api_key', $api_key );
+        update_option( 'starter_ai_api_key', Starter_AI_Engine::encrypt_api_key( $api_key ) );
         update_option( 'starter_ai_model', $model );
 
         wp_send_json_success( __( 'Settings saved.', 'starter-ai-assistant' ) );

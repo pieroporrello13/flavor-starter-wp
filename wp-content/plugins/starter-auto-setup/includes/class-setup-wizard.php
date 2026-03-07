@@ -232,7 +232,11 @@ class Starter_Setup_Wizard {
      */
     private function process_ai_assistant( $data ) {
         if ( ! empty( $data['api_key'] ) ) {
-            update_option( 'starter_ai_api_key', $data['api_key'] );
+            if ( class_exists( 'Starter_AI_Engine' ) ) {
+                update_option( 'starter_ai_api_key', Starter_AI_Engine::encrypt_api_key( $data['api_key'] ) );
+            } else {
+                update_option( 'starter_ai_api_key', $data['api_key'] );
+            }
         }
         return array( 'message' => 'AI assistant configured' );
     }

@@ -28,9 +28,12 @@ class SLC_Page_Scraper {
         $this->html = $html;
         $this->dom  = new DOMDocument();
 
+        // Disable external entity loading to prevent XXE attacks.
+        $previous = libxml_disable_entity_loader( true );
         libxml_use_internal_errors( true );
-        $this->dom->loadHTML( mb_convert_encoding( $this->html, 'HTML-ENTITIES', 'UTF-8' ) );
+        $this->dom->loadHTML( mb_convert_encoding( $this->html, 'HTML-ENTITIES', 'UTF-8' ), LIBXML_NONET | LIBXML_NOENT );
         libxml_clear_errors();
+        libxml_disable_entity_loader( $previous );
 
         return array(
             'html'     => $this->html,
@@ -54,7 +57,7 @@ class SLC_Page_Scraper {
                 'Accept-Language' => 'en-US,en;q=0.5',
             ),
             'redirection' => 5,
-            'sslverify'   => false,
+            'sslverify'   => true,
         );
 
         $response = wp_remote_get( $this->url, $args );

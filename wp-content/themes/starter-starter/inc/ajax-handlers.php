@@ -12,9 +12,39 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
+ * Simple rate limiter for AJAX endpoints.
+ *
+ * @param string $action   Action identifier.
+ * @param int    $limit    Max requests allowed.
+ * @param int    $window   Time window in seconds.
+ * @return bool True if rate limit exceeded.
+ */
+function starter_is_rate_limited( $action, $limit = 30, $window = 60 ) {
+	$ip            = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '0.0.0.0';
+	$transient_key = 'starter_rl_' . md5( $action . $ip );
+	$requests      = get_transient( $transient_key );
+
+	if ( false === $requests ) {
+		set_transient( $transient_key, 1, $window );
+		return false;
+	}
+
+	if ( (int) $requests >= $limit ) {
+		return true;
+	}
+
+	set_transient( $transient_key, (int) $requests + 1, $window );
+	return false;
+}
+
+/**
  * AJAX cart quantity update.
  */
 function starter_ajax_update_cart_quantity() {
+	if ( starter_is_rate_limited( 'update_cart', 30, 60 ) ) {
+		wp_send_json_error( array( 'message' => __( 'Too many requests. Please slow down.', 'starter-starter' ) ), 429 );
+	}
+
 	check_ajax_referer( 'starter_woo_nonce', 'nonce' );
 
 	$cart_item_key = isset( $_POST['cart_item_key'] ) ? sanitize_text_field( $_POST['cart_item_key'] ) : '';
@@ -53,6 +83,10 @@ add_action( 'wp_ajax_nopriv_starter_update_cart_quantity', 'starter_ajax_update_
  * AJAX remove cart item.
  */
 function starter_ajax_remove_cart_item() {
+	if ( starter_is_rate_limited( 'remove_cart', 30, 60 ) ) {
+		wp_send_json_error( array( 'message' => __( 'Too many requests. Please slow down.', 'starter-starter' ) ), 429 );
+	}
+
 	check_ajax_referer( 'starter_woo_nonce', 'nonce' );
 
 	$cart_item_key = isset( $_POST['cart_item_key'] ) ? sanitize_text_field( $_POST['cart_item_key'] ) : '';
@@ -85,6 +119,10 @@ add_action( 'wp_ajax_nopriv_starter_remove_cart_item', 'starter_ajax_remove_cart
  * AJAX apply coupon.
  */
 function starter_ajax_apply_coupon() {
+	if ( starter_is_rate_limited( 'apply_coupon', 10, 60 ) ) {
+		wp_send_json_error( array( 'message' => __( 'Too many requests. Please slow down.', 'starter-starter' ) ), 429 );
+	}
+
 	check_ajax_referer( 'starter_woo_nonce', 'nonce' );
 
 	$coupon_code = isset( $_POST['coupon_code'] ) ? sanitize_text_field( $_POST['coupon_code'] ) : '';
@@ -178,6 +216,10 @@ add_action( 'wp_ajax_nopriv_starter_quick_view', 'starter_ajax_quick_view' );
  * Uses user meta for logged-in users and a cookie for guests.
  */
 function starter_ajax_toggle_wishlist() {
+	if ( starter_is_rate_limited( 'toggle_wishlist', 20, 60 ) ) {
+		wp_send_json_error( array( 'message' => __( 'Too many requests. Please slow down.', 'starter-starter' ) ), 429 );
+	}
+
 	check_ajax_referer( 'starter_woo_nonce', 'nonce' );
 
 	$product_id = isset( $_POST['product_id'] ) ? absint( $_POST['product_id'] ) : 0;
